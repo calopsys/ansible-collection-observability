@@ -95,6 +95,27 @@ make changelog.release
 
 For more information, see [antsibull-changelog documentation](https://ansible.readthedocs.io/projects/antsibull-changelog/).
 
+## Release
+
+1. Add the changelog fragments in `changelogs/fragments/`, then stage or commit them.
+2. Run `make version v=X.Y.Z`.
+3. Review the changes with `git diff`.
+4. Commit the changes.
+5. Create the tag with `git tag -s X.Y.Z -m X.Y.Z`.
+6. Push the commit and the tag with `git push --follow-tags`.
+
+The `make version` command fails in these conditions:
+
+- `v` is missing or does not use the `X.Y.Z` format.
+- `v` is lower than the `galaxy.yml` version or the latest local tag.
+- A local tag or a release in `changelogs/changelog.yaml` already uses `v`.
+- `changelogs/fragments/` has no fragment, or has fragments that are not staged or committed.
+
+The command updates the version in `galaxy.yml`, `README.md`, `CONTRIBUTING.md` and `roles/*/REFERENCE.md`.
+It writes the release to `changelogs/changelog.yaml` and `CHANGELOG.md`, and deletes the fragments.
+It does not commit and it does not create a tag.
+Run `git fetch --tags` first, because the command checks the local tags only.
+
 ## Build
 
 You can build the collection with the Makefile :
