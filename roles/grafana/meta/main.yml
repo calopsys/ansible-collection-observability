@@ -2,13 +2,19 @@
 dependencies: []
 
 galaxy_info:
+  role_name: grafana
   author: Calopsys
   company: Calopsys
   description: This role installs, manages and configures a grafana instance on Debian systems.
   license: MIT
-  min_ansible_version: 2.18.0
+  min_ansible_version: 2.20.0
   issue_tracker_url: https://github.com/calopsys/ansible-collection-observability/issues
   platforms:
     - name: Debian
       versions:
-        - all
+        - trixie
+  galaxy_tags:
+    - grafana
+    - dashboards
+    - visualization
+    - observability

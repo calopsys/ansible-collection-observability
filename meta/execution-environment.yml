@@ -3,7 +3,7 @@ version: 3
 
 images:
   base_image:
-    name: quay.io/ansible-community/test-image:debian-13-trixie
+    name: docker.io/redhat/ubi9:latest
 
 dependencies:
   ansible_core:

@@ -4,9 +4,9 @@ This document provides guidance for AI coding agents working in this Ansible col
 
 ## Project Overview
 
-This is an Ansible collection for the `calopsys` namespace that installs and manages observability stack components (Grafana LGTM: Loki, Grafana, Mimir + Alloy). Collections are installed at:
+This Ansible collection installs and manages the Grafana LGTM stack (Loki, Grafana, Mimir) and the Alloy collector. Collections are installed at:
 ```
-~/git/ansible_collections/{{ namespace }}/{{ collection_name }}
+~/git/ansible_collections/calopsys/observability
 ```
 
 ### Roles
@@ -67,7 +67,7 @@ make build                   # Build collection tarball in build/ directory
 ### Documentation
 ```bash
 make docs                    # Generate docs for all roles (requires aar-doc)
-make docs role=rolename      # Generate docs for a specific role
+make docs role=alloy         # Generate docs for a specific role
 ```
 
 ### Changelogs
@@ -78,7 +78,7 @@ make changelog.release       # Generate changelog for release
 
 ### Cleanup
 ```bash
-make clean                   # Remove build/, tests/, and .ansible/ directories
+make clean                   # Remove build/ and .ansible/ directories
 ```
 
 ## Project Structure
@@ -105,12 +105,6 @@ make clean                   # Remove build/, tests/, and .ansible/ directories
 ├── meta/
 │   ├── runtime.yml        # Ansible version requirements
 │   └── execution-environment.yml  # ansible-builder config
-├── playbooks/             # Collection playbooks
-├── plugins/               # Custom plugins (modules, filters, etc.)
-│   ├── modules/           # Ansible modules
-│   ├── filter/            # Jinja2 filter plugins
-│   ├── lookup/            # Lookup plugins
-│   └── module_utils/      # Shared module utilities
 ├── roles/
 │   ├── alloy/             # Grafana Alloy role
 │   │   ├── defaults/main.yml
@@ -118,6 +112,7 @@ make clean                   # Remove build/, tests/, and .ansible/ directories
 │   │   ├── meta/
 │   │   │   ├── main.yml
 │   │   │   └── argument_specs.yml
+│   │   ├── README.md
 │   │   ├── tasks/
 │   │   └── templates/
 │   ├── grafana/           # Grafana role
@@ -175,7 +170,7 @@ tags: ["calopsys_mimir_services"]
 - name: "Task with condition."
   ansible.builtin.debug:
     msg: "Conditional task"
-  when: "calopsys_alloy_enable_feature | bool"
+  when: "calopsys_alloy_user != 'alloy'"
 ```
 
 ### Error Handling
@@ -186,7 +181,7 @@ tags: ["calopsys_mimir_services"]
     ansible.builtin.command: "some-command"
     register: result
     changed_when: "'changed' in result.stdout"
-    failed_when: result.rc != 0 and 'expected_error' not in result.stderr"
+    failed_when: "result.rc != 0 and 'expected_error' not in result.stderr"
   ```
 
 - Use `ignore_errors: true` sparingly and document why
@@ -203,9 +198,9 @@ tags: ["calopsys_mimir_services"]
 ### Linting Rules
 
 The following ansible-lint rules are skipped (see `.ansible-lint`):
-- `galaxy[no-changelog]` - No changelog required
 - `var-naming[no-role-prefix]` - Variables don't need role prefix
 - `name[casing]` - Task name casing is flexible
+- `name[template]` - Templates in task names are allowed
 - `yaml[line-length]` - Line length limit not enforced
 
 ## Dependencies
@@ -216,16 +211,15 @@ pipx install ansible-lint
 pipx install antsibull-changelog
 pipx install aar-doc
 pipx install molecule
-pipx install molecule-plugins[podman]
+pipx inject molecule molecule-plugins[podman]
 ```
 
-Ansible Core 2.18.0+ is required.
+Ansible Core 2.20.0+ is required.
 
 ## Best Practices
 
 1. Run `make lint` before committing
 2. Run `make test.sanity` before pushing
 3. Add changelog fragments for user-visible changes
-4. Write unit tests for plugins/modules in `tests/unit/`
-5. Write integration tests in `extensions/molecule/<scenario>/`
-6. Update REFERENCE.md when changing role defaults or argument specs (run `make docs role=<name>`)
+4. Write molecule tests in `extensions/molecule/<scenario>/`
+5. Update REFERENCE.md when changing role defaults or argument specs (run `make docs role=<name>`)

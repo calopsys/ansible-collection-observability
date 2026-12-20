@@ -1,4 +1,4 @@
-# \{\{ collection\_name \}\} Release Notes
+# calopsys\.observability Release Notes
 
 **Topics**
 

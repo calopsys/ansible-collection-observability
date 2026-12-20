@@ -12,7 +12,7 @@ homepage: https://www.calopsys.fr
 tags: ['linux']
 
 version: 1.0.0
-description: Installs, manages and configure the Grafana LGTM stack on Debian systems.
+description: Installs, manages and configures the Grafana LGTM stack on Debian systems.
 dependencies: {}
 build_ignore:
   - .gitignore
@@ -20,5 +20,7 @@ build_ignore:
   - .github
   - build
   - changelogs/fragments
-  - tests
+  - extensions
   - Makefile
+  - AGENTS.md
+  - CONTRIBUTING.md

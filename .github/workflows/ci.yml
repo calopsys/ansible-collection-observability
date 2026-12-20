@@ -21,12 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Install dependencies
         run: |
@@ -38,13 +38,20 @@ jobs:
           ansible-lint
 
   sanity:
-    name: Sanity
+    name: Sanity (${{ matrix.ansible }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ansible:
+          - stable-2.20
+          - stable-2.21
+          - stable-2.22
     steps:
       - name: Perform sanity testing
         uses: ansible-community/ansible-test-gh-action@release/v1
         with:
-          ansible-core-version: stable-2.20
+          ansible-core-version: ${{ matrix.ansible }}
           testing-type: sanity
           pull-request-change-detection: false
 
@@ -53,12 +60,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Install dependencies
         run: |
@@ -68,7 +75,7 @@ jobs:
       - name: Install collection
         run: |
           mkdir -p ~/.ansible/collections/ansible_collections/calopsys
-          ln -s $GITHUB_WORKSPACE ~/.ansible/collections/ansible_collections/calopsys/observability
+          ln -s "$GITHUB_WORKSPACE" ~/.ansible/collections/ansible_collections/calopsys/observability
 
       - name: Run Molecule tests
         run: molecule test --all

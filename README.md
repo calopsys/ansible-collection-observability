@@ -13,7 +13,7 @@ An Ansible collection for deploying and managing the Grafana LGTM observability 
 
 ## Requirements
 
-- Ansible Core >= 2.18.0
+- Ansible Core >= 2.20.0
 - Target: Debian-based systems
 
 ## Installation
