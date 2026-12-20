@@ -38,3 +38,24 @@
           - ansible_facts.services['loki.service'].state == 'running'
         fail_msg: "loki service is not enabled or running."
         success_msg: "loki service is enabled and running."
+
+    - name: "Check that loki is ready"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:3100/ready"
+      register: loki_ready
+      until: loki_ready.status == 200
+      retries: 30
+      delay: 2
+
+    - name: "Read the effective loki configuration"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:3100/config"
+        return_content: true
+      register: loki_runtime_config
+
+    - name: "Assert the S3 region is expanded from the environment"
+      ansible.builtin.assert:
+        that:
+          - (loki_runtime_config.content | from_yaml).storage_config.object_store.s3.region == 'eu-west-1'
+        fail_msg: "The S3 region is missing or wrong in the effective loki configuration."
+        success_msg: "The S3 region is set in the effective loki configuration."

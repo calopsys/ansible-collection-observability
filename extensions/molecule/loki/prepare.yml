@@ -7,3 +7,55 @@
       ansible.builtin.apt:
         name: python3-debian
         update_cache: true
+
+    - name: "Install the S3 test server and openssl"
+      ansible.builtin.apt:
+        name:
+          - python3-moto
+          - python3-flask-cors
+          - openssl
+          - ca-certificates
+        install_recommends: false
+
+    - name: "Generate a self-signed certificate for the S3 test server"
+      ansible.builtin.command: >-
+        openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=localhost"
+        -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+        -keyout /etc/ssl/private/s3-test.key -out /usr/local/share/ca-certificates/s3-test.crt
+      args:
+        creates: /usr/local/share/ca-certificates/s3-test.crt
+
+    - name: "Trust the S3 test certificate"
+      ansible.builtin.command: "update-ca-certificates"
+      args:
+        creates: /etc/ssl/certs/s3-test.pem
+
+    - name: "Install the S3 test server unit"
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/s3-test.service
+        mode: "0644"
+        content: |
+          [Unit]
+          Description=S3 test server
+
+          [Service]
+          ExecStart=/usr/bin/moto_server -H 127.0.0.1 -p 9000 -c /usr/local/share/ca-certificates/s3-test.crt -k /etc/ssl/private/s3-test.key
+
+          [Install]
+          WantedBy=multi-user.target
+
+    - name: "Start the S3 test server"
+      ansible.builtin.systemd_service:
+        name: s3-test
+        state: started
+        enabled: true
+        daemon_reload: true
+
+    - name: "Create the S3 bucket"
+      ansible.builtin.uri:
+        url: "https://127.0.0.1:9000/loki"
+        method: PUT
+      register: s3_bucket
+      until: s3_bucket.status == 200
+      retries: 15
+      delay: 2

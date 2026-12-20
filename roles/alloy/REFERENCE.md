@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: calopsys.observability.alloy
-Version: 1.0.0
+Version: 1.1.0
 This role installs, manages and configures an alloy instance on Debian systems.
 
 Tags: alloy, telemetry, collector, observability

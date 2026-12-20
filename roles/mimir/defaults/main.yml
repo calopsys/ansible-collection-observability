@@ -6,5 +6,9 @@ calopsys_mimir_config_dir: /etc/mimir
 calopsys_mimir_env_dir: /etc/default
 # Required when using the 'standalone_s3' template, specifies the tenant name.
 calopsys_mimir_standalone_tenant_name: anonymous
+# When using the 'standalone_s3' template, specifies the retention period of the metrics blocks.
+calopsys_mimir_standalone_retention_period: 12w
+# When using the 'standalone_s3' template, specifies the s3 region. An empty value lets the s3 client detect the region.
+calopsys_mimir_standalone_s3_region: ''
 # Required when using the 'standalone_s3' template, specifies the log level for the mimir daemon.
 calopsys_mimir_standalone_log_level: warn

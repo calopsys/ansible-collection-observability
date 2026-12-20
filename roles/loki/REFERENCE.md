@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: calopsys.observability.loki
-Version: 1.0.0
+Version: 1.1.0
 This role installs, manages and configures a loki instance on Debian systems.
 
 Tags: loki, logs, logging, observability
@@ -28,6 +28,7 @@ Install and configure a loki instance on Debian systems.
 | calopsys_loki_standalone_s3_accesskey | When using the standalone template, the S3 accesskey. | str | no |  |
 | calopsys_loki_standalone_s3_secretkey | When using the standalone template, the S3 secretkey. | str | no |  |
 | calopsys_loki_standalone_s3_bucket | When using the standalone template, the S3 bucket. | str | no |  |
+| calopsys_loki_standalone_s3_region | When using the standalone template, the S3 region. An empty value lets the S3 client detect the region. | str | no |  |
 | calopsys_loki_standalone_log_level | Required when using the 'standalone_s3' template, specifies the log level for the loki daemon. | str | no | `warn` |
 
 ## Dependencies

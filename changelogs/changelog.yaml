@@ -3,3 +3,18 @@ ancestor: null
 releases:
   1.0.0:
     release_date: '2026-02-19'
+  1.1.0:
+    changes:
+      breaking_changes:
+        - collection - raised the minimum ansible-core version to 2.20.0.
+      minor_changes:
+        - loki - added the ``calopsys_loki_standalone_s3_region`` variable to the
+          ``standalone_s3`` template.
+        - mimir - added the ``calopsys_mimir_standalone_retention_period`` variable
+          to the ``standalone_s3`` template.
+        - mimir - added the ``calopsys_mimir_standalone_s3_region`` variable to the
+          ``standalone_s3`` template.
+    fragments:
+      - align_skeleton.yml
+      - standalone_retention_region.yml
+    release_date: '2026-12-20'

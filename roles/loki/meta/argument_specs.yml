@@ -35,6 +35,10 @@ argument_specs:
       calopsys_loki_standalone_s3_bucket:
         type: "str"
         description: "When using the standalone template, the S3 bucket."
+      calopsys_loki_standalone_s3_region:
+        type: "str"
+        description: "When using the standalone template, the S3 region. An empty value lets the S3 client detect the region."
+        default: ""
       calopsys_loki_standalone_log_level:
         type: "str"
         description: "Required when using the 'standalone_s3' template, specifies the log level for the loki daemon."

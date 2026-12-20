@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: calopsys.observability.grafana
-Version: 1.0.0
+Version: 1.1.0
 This role installs, manages and configures a grafana instance on Debian systems.
 
 Tags: grafana, dashboards, visualization, observability

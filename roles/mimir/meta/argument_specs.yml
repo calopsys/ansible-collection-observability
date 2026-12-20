@@ -21,6 +21,10 @@ argument_specs:
         type: "str"
         description: "Required when using the 'standalone_s3' template, specifies the tenant name."
         default: "anonymous"
+      calopsys_mimir_standalone_retention_period:
+        type: "str"
+        description: "When using the 'standalone_s3' template, specifies the retention period of the metrics blocks."
+        default: "12w"
       calopsys_mimir_standalone_s3_endpoint:
         type: "str"
         description: "Required when using the 'standalone_s3' template, specifies the s3 endpoint."
@@ -35,6 +39,10 @@ argument_specs:
       calopsys_mimir_standalone_s3_bucket:
         type: "str"
         description: "Required when using the 'standalone_s3' template, specifies the s3 bucket."
+      calopsys_mimir_standalone_s3_region:
+        type: "str"
+        description: "When using the 'standalone_s3' template, specifies the s3 region. An empty value lets the s3 client detect the region."
+        default: ""
       calopsys_mimir_standalone_log_level:
         type: "str"
         description: "Required when using the 'standalone_s3' template, specifies the log level for the mimir daemon."

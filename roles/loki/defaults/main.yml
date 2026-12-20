@@ -6,5 +6,7 @@ calopsys_loki_env_dir: /etc/default
 calopsys_loki_config_dir: /etc/loki
 # When using the standalone template, configure the log retention period. Defaults to 1 month.
 calopsys_loki_standalone_retention_period: 365d
+# When using the standalone template, the S3 region. An empty value lets the S3 client detect the region.
+calopsys_loki_standalone_s3_region: ''
 # Required when using the 'standalone_s3' template, specifies the log level for the loki daemon.
 calopsys_loki_standalone_log_level: warn

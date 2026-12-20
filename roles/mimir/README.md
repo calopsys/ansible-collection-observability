@@ -22,6 +22,8 @@ This Ansible role installs and configures Grafana Mimir metrics backend on Debia
         calopsys_mimir_standalone_s3_secretkey: "{{ vault_mimir_s3_secretkey }}"
         calopsys_mimir_standalone_s3_bucket: "mimir"
         calopsys_mimir_standalone_tenant_name: "main"
+        calopsys_mimir_standalone_retention_period: "12w"
+        calopsys_mimir_standalone_s3_region: "eu-west-1"
 ```
 
 ### Customization

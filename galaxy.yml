@@ -11,7 +11,7 @@ documentation: https://github.com/calopsys/ansible-collection-observability
 homepage: https://www.calopsys.fr
 tags: ['linux']
 
-version: 1.0.0
+version: 1.1.0
 description: Installs, manages and configures the Grafana LGTM stack on Debian systems.
 dependencies: {}
 build_ignore:

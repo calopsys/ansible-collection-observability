@@ -6,3 +6,12 @@
     - name: "Include mimir role"
       ansible.builtin.include_role:
         name: calopsys.observability.mimir
+      vars:
+        calopsys_mimir_config_template: "standalone_s3.yml.j2"
+        calopsys_mimir_env_template: "standalone_s3.env.j2"
+        calopsys_mimir_standalone_s3_endpoint: "127.0.0.1:9000"
+        calopsys_mimir_standalone_s3_accesskey: "molecule"
+        calopsys_mimir_standalone_s3_secretkey: "molecule-secret"
+        calopsys_mimir_standalone_s3_bucket: "mimir"
+        calopsys_mimir_standalone_retention_period: "4w"
+        calopsys_mimir_standalone_s3_region: "eu-west-1"

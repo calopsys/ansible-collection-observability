@@ -38,3 +38,41 @@
           - ansible_facts.services['mimir.service'].state == 'running'
         fail_msg: "mimir service is not enabled or running."
         success_msg: "mimir service is enabled and running."
+
+    - name: "Read mimir configuration"
+      ansible.builtin.slurp:
+        src: /etc/mimir/config.yml
+      register: mimir_config_raw
+
+    - name: "Parse mimir configuration"
+      ansible.builtin.set_fact:
+        mimir_config: "{{ mimir_config_raw.content | b64decode | from_yaml }}"
+
+    - name: "Assert retention period is configured"
+      ansible.builtin.assert:
+        that:
+          - mimir_config.limits.compactor_blocks_retention_period == '4w'
+        fail_msg: "Mimir configuration does not contain the expected retention period."
+        success_msg: "Mimir configuration contains the expected retention period."
+
+    - name: "Check that mimir is ready"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/ready"
+      register: mimir_ready
+      until: mimir_ready.status == 200
+      retries: 30
+      delay: 2
+
+    - name: "Read mimir effective configuration"
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:8080/config"
+        return_content: true
+      register: mimir_runtime_config
+
+    - name: "Assert s3 region is expanded in the effective configuration"
+      ansible.builtin.assert:
+        that:
+          - (mimir_runtime_config.content | from_yaml).common.storage.s3.region == 'eu-west-1'
+          - (mimir_runtime_config.content | from_yaml).blocks_storage.s3.region == 'eu-west-1'
+        fail_msg: "Mimir effective configuration does not contain the expected s3 region."
+        success_msg: "Mimir effective configuration contains the expected s3 region."

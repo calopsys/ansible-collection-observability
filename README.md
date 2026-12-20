@@ -24,7 +24,7 @@ Create a `galaxy_requirements.yml` file:
 collections:
   - name: git@github.com:calopsys/ansible-collection-observability.git
     type: git
-    version: "1.0.0"
+    version: "1.1.0"
 ```
 
 Then run:
@@ -82,6 +82,7 @@ Deploy Mimir for metrics storage:
         calopsys_mimir_standalone_s3_bucket: "mimir-data"
         calopsys_mimir_standalone_s3_accesskey: "{{ s3_access_key }}"
         calopsys_mimir_standalone_s3_secretkey: "{{ s3_secret_key }}"
+        calopsys_mimir_standalone_retention_period: "12w"
 ```
 
 ### Grafana

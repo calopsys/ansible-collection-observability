@@ -18,6 +18,7 @@ common:
       access_key_id: ${MIMIR_S3_ACCESSKEY}
       secret_access_key: ${MIMIR_S3_SECRETKEY}
       bucket_name: ${MIMIR_S3_BUCKET}
+      region: ${MIMIR_S3_REGION}
 
 blocks_storage:
   # path prefix in the s3 storage
@@ -34,8 +35,8 @@ blocks_storage:
     sync_dir: ./tsdb-sync
 
 limits:
-  # Delete from storage metrics data older than 3 months.
-  compactor_blocks_retention_period: 12w
+  # Delete from storage metrics data older than the retention period.
+  compactor_blocks_retention_period: {{ calopsys_mimir_standalone_retention_period }}
   # Needed for series container_blkio_device_usage_total
   max_label_names_per_series: 35
   # 8h is the time grafana alloy keeps its wal on the machine https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.remote_write/#wal
